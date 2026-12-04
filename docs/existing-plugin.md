@@ -303,8 +303,8 @@ define( 'VIP_EXAMPLE_PLUGIN_VERSION', '2.4.0' );
 define( 'VIP_EXAMPLE_PLUGIN_FILE', __FILE__ );
 ```
 
-VIP writes a loader class for your integration in its own mu-plugins, and that
-class's `is_loaded()` check keys off a constant your entry file defines — that is
+VIP's mu-plugins loader checks for a constant your entry file defines before it
+loads the bundled copy of your plugin. That's
 how a customer who also has your plugin in their own repository avoids loading it
 twice. Name it `VIP_<SLUG>_LOADED`: the platform derives that name from your slug,
 so there is nothing to declare in the manifest or at handoff. The version
